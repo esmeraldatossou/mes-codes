@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 2 - Manipulation de nombres</title>
+</head>
+<body>
+    <h2>Manipulation de nombres</h2>
+
+    <!-- Saisie de l'utilisateur -->
+    <label for="nombre">Entrez un nombre :</label>
+    <input type="number" id="nombre" placeholder="Ex: 9">
+    <button id="calculer">Calculer</button>
+
+    <!-- Résultats -->
+    <p id="racine"></p>
+    <p id="arrondi"></p>
+
+    <hr>
+
+    <!-- Génération aléatoire -->
+    <button onclick="Aleatoire()">Générer un nombre aléatoire (1 à 100)</button>
+    <p id="alea1"></p>
+
+    <!-- Génération aléatoire avec min et max -->
+    <label for="min">Min :</label>
+    <input type="number" id="min" value="10">
+    <label for="max">Max :</label>
+    <input type="number" id="max" value="50">
+    <button onclick="genererAlea2()">Générer entre min et max</button>
+    <p id="alea2"></p>
+
+    <script>
+        // === Partie calcul ===
+        document.getElementById('calculer').addEventListener('click', function() {
+            const val = parseFloat(document.getElementById('nombre').value);
+
+            if (isNaN(val)) {
+                alert("Veuillez entrer un nombre valide !");
+                return;
+            }
+
+            // Racine carrée
+            const racine = Math.sqrt(val);
+
+            // Arrondi à la décimale la plus proche
+            const arrondi = Math.round(val);
+
+            // Affichage
+            document.getElementById('racine').textContent = "Racine carrée : " + racine;
+            document.getElementById('arrondi').textContent = "Arrondi : " + arrondi;
+        });
+
+        // === Fonction aléatoire simple ===
+        function Aleatoire() {
+            const nombre = Math.floor(Math.random() * 100) + 1;
+            document.getElementById('alea1').textContent = 
+                "Nombre aléatoire (1 à 100) : " + nombre;
+        }
+
+        // === Fonction aléatoire avec min et max ===
+        function Aleatoire2(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function genererAlea2() {
+            const min = parseInt(document.getElementById('min').value);
+            const max = parseInt(document.getElementById('max').value);
+
+            if (isNaN(min) || isNaN(max) || min >= max) {
+                alert("Veuillez entrer des valeurs min et max valides !");
+                return;
+            }
+
+            const nombre = Aleatoire2(min, max);
+            document.getElementById('alea2').textContent = 
+                "Nombre aléatoire entre " + min + " et " + max + " : " + nombre;
+        }
+    </script>
+</body>
+</html>

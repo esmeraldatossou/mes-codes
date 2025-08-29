@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String</title>
+    <script src="index.js"></script>
+</head>
+<body>
+    <h2>Calcul de longueur et sous-chaîne</h2>
+
+    <!-- Zone de saisie -->
+    <input type="text" id="texte" placeholder="Entrez une chaîne...">
+
+    <!-- Zone d'affichage des résultats -->
+    <p id="longueur"></p>
+    <p id="substring"></p>
+
+    <script>
+        // Récupérer la zone de saisie
+        const input = document.getElementById('texte');
+
+        // Écouter l'événement quand l'utilisateur tape quelque chose
+        input.addEventListener('input', function() {
+            const chaine = input.value;
+
+            // Calculer la longueur
+            const longueur = chaine.length;
+
+            // Extraire les 3 premiers caractères
+            const sousChaine = chaine.substring(0, 3);
+
+            // Afficher les résultats
+            document.getElementById('longueur').textContent = "Longueur : " + longueur;
+            document.getElementById('substring').textContent = "3 premiers caractères : " + sousChaine;
+        });
+
+
+        
+    </script>
+</body>
+</html>
